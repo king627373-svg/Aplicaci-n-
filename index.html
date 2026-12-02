@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArchiTools · Cuaderno de taller</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#203e35;font:16px/1.5 "DM Sans",system-ui,sans-serif}header,main,footer{max-width:1060px;margin:auto;padding:22px clamp(16px,4vw,48px)}header{display:flex;align-items:center;gap:12px;border-bottom:1px solid #c7cfc3}header b{font-size:24px;letter-spacing:-1px}header small{margin-left:auto;color:#486052}.mark{background:#204b39;color:white;padding:4px 10px;border-radius:3px;font:italic bold 22px Georgia}h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:500;letter-spacing:-.04em}h1{font-size:clamp(36px,6vw,64px);margin:10px 0 18px;line-height:1.1}h2{font-size:30px;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #a9b8a7;background:transparent;color:inherit;border-radius:4px;padding:8px 15px}button[aria-pressed=true],.primary{background:#224d3b;color:white;border-color:#224d3b}button:hover{border-color:#1b412e}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dd984b;outline-offset:2px}section{background:#fffef8;border:1px solid #c1cbbb;border-radius:5px;padding:clamp(16px,3vw,30px)}.layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}.fields{display:grid;gap:14px}label{display:grid;gap:4px;font-size:14px;font-weight:600}input,select{width:100%;min-width:0;padding:9px;border-radius:3px;border:1px solid #a2b29e;background:white;color:#183e30}.result{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:170px;background-color:#214a3a;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:18px 18px;color:#fff;padding:26px;border-radius:3px}.result strong{font:clamp(28px,4vw,48px) Georgia,serif;overflow-wrap:anywhere}.result small{color:#d8e7d9}.actions{display:flex;flex-wrap:wrap;gap:8px}.scroll{overflow:auto;margin:12px 0}table{width:100%;border-collapse:collapse;min-width:550px}th,td{padding:7px 5px;text-align:left;border-bottom:1px solid #d8dfd2}th{font-size:13px}td:nth-child(2),td:nth-child(3){width:16%}td:nth-child(4){white-space:nowrap}td:last-child{width:50px}tfoot{font-weight:700}.status,footer{font-size:13px;color:#526755}footer{border-top:1px solid #c7cfc3}p{margin:8px 0 16px}[hidden]{display:none!important}@media(max-width:650px){.layout{grid-template-columns:1fr}.result{min-height:135px}main{padding-top:14px}header{padding-top:12px;padding-bottom:12px}}@media print{nav,header small,footer,button,.status{display:none}section{border:0}table{min-width:0}}
+.project-bar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:0 0 18px}.project-bar label{flex:1;min-width:180px}.project-bar button{min-height:44px}
+
+body{background:#f2f1eb;color:#173d36}header,main,footer{max-width:1180px}header{padding-block:15px}.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px clamp(16px,3vw,38px);background:#173f37;color:#fffdf2;overflow:hidden;margin-bottom:22px}.hero h1{margin:0;font-size:clamp(40px,5vw,68px)}.hero p{margin:7px 0;color:#d6e2d5}.drawing{width:160px;height:96px;flex:none;position:relative;background-image:linear-gradient(#ffffff13 1px,transparent 1px),linear-gradient(90deg,#ffffff13 1px,transparent 1px);background-size:12px 12px}.drawing i{width:76px;height:76px;position:absolute;top:10px;left:8px;border:1px solid #e1bb80;border-radius:50%}.drawing i:nth-child(2){left:42px}.drawing i:last-child{left:76px}nav button{border-radius:20px}.sectionhead,.meta,.summary{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.sectionhead{justify-content:space-between;margin-bottom:18px}.sectionhead h2{margin:0}.meta label{flex:1;min-width:150px}.summary{margin:22px 0 12px;background:#e6ede4;padding:16px 22px;gap:clamp(16px,6vw,70px);border-left:4px solid #3a6954}.summary strong{display:block;font:clamp(22px,3vw,32px) Georgia,serif}.summary small{color:#3d5a4c}#ficha{display:none}@media(max-width:600px){.drawing{display:none}.meta{display:grid;grid-template-columns:1fr}.hero{margin-bottom:14px}.summary{align-items:start}.project-bar{gap:6px}}@page{size:A4;margin:18mm}@media print{body{background:white}body.print-ficha>header,body.print-ficha>main,body.print-ficha>footer{display:none}body.print-ficha #ficha{display:block}#ficha h1{font-size:35px;border-bottom:2px solid;padding-bottom:12px}#ficha td,#ficha th{padding:8px;width:auto}#ficha tr{break-inside:avoid}#ficha tfoot{display:table-row-group}}
+
+#ampliar{margin-bottom:8px}#vista3d{overflow:auto;max-width:100%}#vista3d.ampliada svg{min-width:1200px}#vista3d svg{display:block;width:100%;height:auto;border:1px solid #d5d9cc}
+@media screen and (max-width:650px){
+header small{font-size:11px}nav{display:grid;grid-template-columns:1fr 1fr}main{padding-inline:12px}button,input,select{min-height:44px;font-size:16px}
+#areas table,#areas tbody,#areas tfoot{display:block;min-width:0}#areas thead{display:none}#filas tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;padding:12px;margin-bottom:10px;border:1px solid #ced7c9;border-radius:5px}#filas td{display:block;width:auto;border:0;padding:0}#filas td:first-child{grid-column:1/3;grid-row:1}#filas td:last-child{grid-column:3;grid-row:1;align-self:end}#filas td:nth-child(4){grid-column:1/-1;font-weight:600}#filas td:nth-child(4)::before{content:'Subtotal (m²) · '}#filas td:nth-child(-n+3)::before{display:block;font-size:12px}#filas td:first-child::before{content:'Servicio'}#filas td:nth-child(2)::before{content:'Área unitaria (m²)'}#filas td:nth-child(3)::before{content:'Cantidad'}#areas tfoot tr{display:block}#areas tfoot td{display:block;width:auto}#areas tfoot th,#areas tfoot td:empty{display:none}#suma::before{content:'Suma de áreas unitarias · '}#total::before{content:'Área programada · '}.project-bar label{min-width:100%}.meta{grid-template-columns:minmax(0,1fr)}.summary strong{font-size:22px}
+}
+</style>
+<header><span class="mark" aria-hidden="true">A</span><b>ArchiTools</b><small>Taller de arquitectura · 0.5</small></header>
+<main><div class="hero"><div><h1>Cuaderno de taller</h1><p>Desarrolla tu programa arquitectónico y prepara la ficha de entrega.</p></div><div class="drawing" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<nav aria-label="Herramientas"><button data-page="areas" aria-pressed="true">Programa de áreas</button><button data-page="escala" aria-pressed="false">Escalas</button><button data-page="pendiente" aria-pressed="false">Pendientes</button><button data-page="maqueta" aria-pressed="false">Volumetría 3D</button></nav>
+<section id="escala" hidden><h2>Escala de dibujo</h2><div class="layout"><div class="fields">
+<label>Conversión<select id="direccion"><option value="plano">Del plano a la realidad</option><option value="real">De la realidad al plano</option></select></label>
+<label>Denominador de escala (1 : n)<input id="den" type="number" min="0" step="any" value="1000"></label>
+<label><span id="unidad">Medida en el plano (cm)</span><input id="medida" type="number" min="0" step="any" value="1"></label>
+</div><div class="result" aria-live="polite"><span id="escLabel">Distancia real</span><strong id="escResultado"></strong><small id="equivalencia"></small></div></div></section>
+<section id="pendiente" hidden><h2>Pendiente y desnivel</h2><div class="layout"><div class="fields"><label>Calcular<select id="modoPendiente"><option value="porcentaje">Pendiente (%)</option><option value="longitud">Longitud horizontal (m)</option></select></label><label>Desnivel vertical (m)<input type="number" id="alto" value="1" min="0" step="any"></label><label id="campoBase">Distancia horizontal (m)<input type="number" id="base" value="5" min="0" step="any"></label><label id="campoObjetivo" hidden>Pendiente elegida (%)<input type="number" id="objetivo" value="8" min="0" step="any"></label></div><div class="result" aria-live="polite"><span id="tipoResultado">Pendiente</span><strong id="porcentaje"></strong><small id="angulo"></small></div></div></section>
+<section id="areas"><div class="sectionhead"><h2>Programa de áreas</h2><button id="imprimir">Imprimir / guardar PDF</button></div><div class="project-bar"><label>Proyectos guardados<select id="selectorProyecto"></select></label><label>Plantilla<select id="plantilla"><option value="vacio">En blanco</option><option value="pabellon">Pabellón artesanal</option><option value="vivienda">Vivienda campestre</option></select></label><button id="crearProyecto">Crear proyecto</button></div><div class="meta"><label>Nombre del proyecto<input id="proyecto" placeholder="Nombre del proyecto" maxlength="120"></label><label>Autor de la ficha<input id="autor" maxlength="100" placeholder="Tu nombre"></label><label>Meta de área (m²)<input id="meta" type="number" min="0.01" step="any" placeholder="Opcional"></label></div><div class="summary"><div><small>Área programada</small><strong id="programada"></strong></div><div><small>Balance frente a la meta</small><strong id="balance"></strong></div></div><div class="scroll"><table><thead><tr><th>Servicios</th><th>Área m²</th><th>Cantidad</th><th>Total área m²</th><th></th></tr></thead><tbody id="filas"></tbody><tfoot><tr><th>Suma</th><td id="suma"></td><td></td><td id="total"></td><td></td></tr></tfoot></table></div><div class="actions"><button class="primary" id="agregar">Agregar servicio</button><button id="exportar">Descargar CSV</button></div><p class="status" id="estado" role="status"></p></section><section id="maqueta" hidden><div class="sectionhead"><h2>Render de maqueta</h2><button class="primary" id="png">Descargar PNG</button></div><p>Cada bloque reúne el área total de un servicio en una planta cuadrada. Cambia la vista para comparar sus proporciones.</p><div class="meta"><label>Altura común (m)<input type="number" id="altura3d" value="4" min="0.01" step="any"></label><label>Vista<select id="giro"><option value="0">Frontal derecha</option><option value="1">Posterior derecha</option><option value="2">Posterior izquierda</option><option value="3">Frontal izquierda</option></select></label><label>Representación<select id="modoRender"><option value="estudio">Render de estudio</option><option value="linea">Diagrama de áreas</option></select></label><label>Acabado<select id="material"><option value="arcilla">Arcilla</option><option value="salvia">Salvia</option><option value="papel">Papel</option></select></label></div><p role="status" id="aviso3d"></p><button id="ampliar" aria-pressed="false">Ampliar vista</button><div id="vista3d" role="img" aria-label="Volumetría esquemática con leyenda por servicio"></div></section><details><summary>Qué incluye ArchiTools Pro</summary><p>Exportación de la maqueta en OBJ, PNG de 2400 px y control de la dirección de luz. La venta de la descarga se habilitará aquí cuando abra la tienda.</p></details></main>
+<article id="ficha"><small>ArchiTools / Programa arquitectónico</small><h1 id="tituloFicha"></h1><p id="autorFicha"></p><table id="tablaFicha"></table><p id="resumenFicha"></p></article><footer>ArchiTools · Herramientas de arquitectura</footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('es-CO',{maximumFractionDigits:5});
+function number(input){return input.value.trim()===''?NaN:input.valueAsNumber}
+function calcular(){
+ const d=number(el('den')),m=number(el('medida')),plano=el('direccion').value==='plano';
+ const valor=plano?m*d/100:m*100/d;
+ el('unidad').textContent=plano?'Medida en el plano (cm)':'Distancia real (m)';
+ el('escLabel').textContent=plano?'Distancia real':'Medida en el plano';
+ el('escResultado').textContent=d>0&&m>=0&&Number.isFinite(valor)?fmt(valor)+(plano?' m':' cm'):'—';
+ el('equivalencia').textContent=d>0?'1 cm en el plano equivale a '+fmt(d/100)+' m reales.':'Ingresa una escala mayor que cero.';
+ const inversa=el('modoPendiente').value==='longitud';
+ el('campoBase').hidden=inversa;
+ el('campoObjetivo').hidden=!inversa;
+ el('tipoResultado').textContent=inversa?'Longitud horizontal del tramo':'Pendiente';
+ if(inversa){
+  const desnivel=number(el('alto')), objetivo=number(el('objetivo')), longitud=desnivel*100/objetivo;
+  const ok=desnivel>=0&&objetivo>0&&Number.isFinite(longitud);
+  el('porcentaje').textContent=ok?fmt(longitud)+' m':'—';
+  el('angulo').textContent=ok?'Longitud medida en planta, sin descansos.':'Ingresa un desnivel y una pendiente mayor que cero.';
+  return;
+ }
+ const h=number(el('alto')),b=number(el('base')),p=h/b;
+ const valida=h>=0&&b>0&&Number.isFinite(p*100);
+ el('porcentaje').textContent=valida?fmt(p*100)+' %':'—';
+ el('angulo').textContent=valida?'Ángulo respecto a la horizontal: '+fmt(Math.atan(p)*180/Math.PI)+'°':'Ingresa el desnivel y una distancia horizontal mayor que cero.';
+}
+for(const id of ['direccion','den','medida','alto','base','objetivo','modoPendiente'])el(id).addEventListener('input',calcular);
+for(const boton of document.querySelectorAll('nav button'))boton.onclick=()=>{
+ for(const otro of document.querySelectorAll('nav button')){const activo=otro===boton;otro.setAttribute('aria-pressed',String(activo));el(otro.dataset.page).hidden=!activo}
+};
+const prefijo='architools-taller-v2:proyecto:';
+const claveActivo='architools-taller-v2:activo';
+const proyectos=new Map();
+let activo='inicial';
+function proyectoValido(p){
+ return p&&typeof p.proyecto==='string'&&Array.isArray(p.filas)&&p.filas.every(f=>Array.isArray(f)&&f.length===3&&f.every(v=>typeof v==='string'));
+}
+function leerProyecto(clave){
+ try{const p=JSON.parse(localStorage.getItem(clave));return proyectoValido(p)?p:null}catch{return null}
+}
+try{
+ for(const clave of Object.keys(localStorage)){
+  if(!clave.startsWith(prefijo))continue;
+  const p=leerProyecto(clave);
+  if(p)proyectos.set(clave.slice(prefijo.length),p);
+ }
+ activo=localStorage.getItem(claveActivo)||activo;
+}catch{}
+const ejemplo={proyecto:'Pabellón artesanal · Ejemplo',meta:'1200',filas:[
+ ['Sala de exposición','280','1'],['Locales artesanales','32','8'],
+ ['Laboratorio gemológico','90','1'],['Cabinas de negociación','18','4'],
+ ['Bóveda de custodia','45','1'],['Servicios y circulación','225','1']
+]};
+if(!proyectos.size)proyectos.set('inicial',leerProyecto('architools-taller-v1')||ejemplo);
+if(!proyectos.has(activo))activo=proyectos.keys().next().value;
+function actualizarSelector(){
+ const selector=el('selectorProyecto');
+ selector.replaceChildren();
+ for(const [id,p] of proyectos){selector.add(new Option(p.proyecto.trim()||'Proyecto sin nombre',id))}
+ selector.value=activo;
+}
+function abrirProyecto(){
+ const p=proyectos.get(activo);
+ el('proyecto').value=p.proyecto;
+ el('autor').value=p.autor||'';
+ el('meta').value=p.meta||'';
+ el('filas').replaceChildren();
+ p.filas.forEach(agregarFila);
+ actualizarSelector();
+ actualizar(true);
+}
+el('selectorProyecto').onchange=event=>{
+ activo=event.target.value;
+ abrirProyecto();
+};
+el('crearProyecto').onclick=()=>{
+ activo=crypto.randomUUID();
+ const vivienda={proyecto:'Vivienda campestre · Ejemplo',meta:'150',filas:[
+  ['Zona social','38','1'],['Cocina','12','1'],['Habitaciones','14','3'],
+  ['Baños','6','2'],['Lavandería','5','1'],['Circulación','16','1']
+ ]};
+ const plantillas={vacio:{proyecto:'Proyecto '+(proyectos.size+1),filas:[]},pabellon:ejemplo,vivienda};
+ proyectos.set(activo,JSON.parse(JSON.stringify(plantillas[el('plantilla').value])));
+ abrirProyecto();
+ el('proyecto').select();
+};
+function agregarFila(datos){
+ const fila=el('filas').insertRow();
+ ['Servicio','Área unitaria en metros cuadrados','Cantidad'].forEach((label,i)=>{
+  const input=document.createElement('input');input.setAttribute('aria-label',label);
+  if(i){input.type='number';input.min=i===1?'0':'1';input.step=i===1?'any':'1'}else input.maxLength=120;
+  input.value=datos[i];fila.insertCell().append(input);
+ });
+ fila.insertCell();const quitar=document.createElement('button');quitar.textContent='×';quitar.setAttribute('aria-label','Quitar servicio');quitar.onclick=()=>{fila.remove();actualizar(true)};fila.insertCell().append(quitar);
+ return fila;
+}
+function actualizar(guardar){
+ let area=0,total=0,valido=true;const filas=[];
+ for(const fila of el('filas').rows){
+  const [nombre,unit,cant]=fila.querySelectorAll('input');const a=number(unit),c=number(cant);
+  const ok=a>=0&&Number.isInteger(c)&&c>=1&&Number.isFinite(a*c);
+  valido=valido&&ok;fila.cells[3].textContent=ok?fmt(a*c):'—';if(ok){area+=a;total+=a*c}
+  filas.push([nombre.value,unit.value,cant.value]);
+ }
+ el('suma').textContent=valido?fmt(area):'—';el('total').textContent=valido?fmt(total):'—';
+ const meta=number(el('meta'));
+ const tieneMeta=el('meta').value!=='';
+ const metaValida=!el('meta').validity.badInput&&(!tieneMeta||meta>0);
+ const diferencia=meta-total;
+ el('programada').textContent=valido?fmt(total)+' m²':'—';
+ el('balance').textContent=!valido?'—':!metaValida?'Revisa la meta':!tieneMeta?'Sin meta':Math.abs(diferencia)<0.000001?'Meta alcanzada':fmt(Math.abs(diferencia))+(diferencia>0?' m² disponibles':' m² de exceso');
+ el('exportar').disabled=!valido||!filas.length;
+ el('imprimir').disabled=el('exportar').disabled||!metaValida;
+ let nota=guardar?'Guardado en este navegador.':'Los cambios se guardan en este navegador.';
+ if(guardar){
+  const p={proyecto:el('proyecto').value,autor:el('autor').value,meta:el('meta').value,filas};
+  proyectos.set(activo,p);
+  el('selectorProyecto').selectedOptions[0].textContent=p.proyecto.trim()||'Proyecto sin nombre';
+  try{localStorage.setItem(prefijo+activo,JSON.stringify(p));localStorage.setItem(claveActivo,activo)}
+  catch{nota='No se pudo guardar en este navegador. Descarga el CSV para conservar el cuadro.'}
+ }
+ el('estado').textContent=valido?nota:'Revisa las áreas y usa cantidades enteras mayores que cero. '+nota;
+ return {filas,area,total};
+}
+el('agregar').onclick=()=>{const nueva=agregarFila(['','','1']);actualizar(true);nueva.querySelector('input').focus()};
+el('areas').addEventListener('input',event=>{if(event.target.id!=='selectorProyecto')actualizar(true)});
+el('exportar').onclick=()=>{
+ const {filas,area,total}=actualizar(false);
+ const decimal=n=>String(n).replace('.',',');
+ const tabla=[['Servicios','Área m²','Cantidad','Total área m²'],...filas.map(([s,a,c])=>[s,decimal(Number(a)),c,decimal(Number(a)*Number(c))]),['Suma',decimal(area),'',decimal(total)]];
+ const escape=v=>'"'+(/^[\s]*[=+@-]/.test(v)?"'":'')+String(v).replaceAll('"','""')+'"';
+ const archivo=new Blob(['\uFEFF'+tabla.map(r=>r.map(escape).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(archivo);a.download=(el('proyecto').value.trim()||'Cuadro-de-areas')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+el('imprimir').onclick=()=>{
+ const {filas,area,total}=actualizar(false);
+ el('tituloFicha').textContent=el('proyecto').value.trim()||'Programa de áreas';
+ el('autorFicha').textContent=[el('autor').value.trim(),new Date().toLocaleDateString('es-CO')].filter(Boolean).join(' · ');
+ const tabla=el('tablaFicha');
+ tabla.replaceChildren();
+ const encabezado=document.querySelector('#areas thead').cloneNode(true);
+ encabezado.rows[0].deleteCell(-1);
+ tabla.append(encabezado);
+ const cuerpo=tabla.createTBody();
+ function escribirFila(seccion,datos){
+  const fila=seccion.insertRow();
+  for(const dato of datos)fila.insertCell().textContent=dato;
+ }
+ for(const [nombre,a,c] of filas)escribirFila(cuerpo,[nombre,fmt(Number(a)),c,fmt(Number(a)*Number(c))]);
+ escribirFila(tabla.createTFoot(),['Suma',fmt(area),'',fmt(total)]);
+ el('resumenFicha').textContent=el('meta').value?'Meta de área: '+fmt(number(el('meta')))+' m² · '+el('balance').textContent:'';
+ document.body.classList.add('print-ficha');
+ window.print();
+};
+window.addEventListener('afterprint',()=>document.body.classList.remove('print-ficha'));
+const xmlText=value=>String(value).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));
+function dibujarMaqueta(datos,titulo,altura,orientacion,estilo,render=true,sol=1){
+ const colores={arcilla:['#e8ad86','#b87554','#8f523d'],salvia:['#aec9aa','#789b7c','#4d715e'],papel:['#faf7ed','#dad5c5','#afac9e']}[estilo];
+ const pasos=Math.ceil(Math.sqrt(datos.length));
+ const lados=datos.map(d=>Math.sqrt(d.area));
+ const modulo=Math.max(...lados)*1.2;
+ const bloques=datos.map((d,i)=>{
+  let x=(i%pasos)*modulo,y=Math.floor(i/pasos)*modulo;
+  for(let j=0;j<orientacion;j++) [x,y]=[-y,x];
+  const r=lados[i]/2;
+  const cara=(z)=>[[-r,-r],[r,-r],[r,r],[-r,r]].map(([a,b])=>[(x+a-y-b)*0.866,(x+a+y+b)*0.5-z]);
+  return {i,base:cara(0),techo:cara(altura),orden:x+y};
+ }).sort((a,b)=>a.orden-b.orden);
+ const puntos=bloques.flatMap(b=>[...b.base,...b.techo]);
+ const xs=puntos.map(p=>p[0]),ys=puntos.map(p=>p[1]);
+ const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
+ const escala=Math.min(1080/(xmax-xmin),440/(ymax-ymin));
+ const punto=([x,y])=>[600+(x-(xmin+xmax)/2)*escala,320+(y-(ymin+ymax)/2)*escala];
+ const poligono=(vertices,color)=>'<polygon points="'+vertices.map(v=>punto(v).join(',')).join(' ')+'" fill="'+color+'" stroke="#53574a" stroke-width="1.2"/>';
+ const luz=colores.map((c,i)=>'<linearGradient id="luz'+i+'" x2="0.45" y2="1"><stop stop-color="'+c+'"/><stop offset="1" stop-color="'+(colores[Math.min(2,i+1)])+'"/></linearGradient>').join('');
+ const relleno=i=>render?'url(#luz'+i+')':colores[i];
+ const sombras=render?bloques.map(({base})=>{
+  const proyectada=base.map(([x,y])=>[x+sol*altura*.65,y+altura*.20]);
+  const extremos=base.concat(proyectada).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const borde=lista=>{
+   const pila=[];
+   for(const c of lista){
+    while(pila.length>=2){
+     const [a,b]=pila.slice(-2);
+     if((b[0]-a[0])*(c[1]-a[1])>(b[1]-a[1])*(c[0]-a[0]))break;
+     pila.pop();
+    }
+    pila.push(c);
+   }
+   return pila.slice(0,-1);
+  };
+  const huella=borde(extremos).concat(borde(extremos.reverse()));
+  return '<polygon points="'+huella.map(v=>punto(v).join(',')).join(' ')+'" fill="#756a59" opacity=".23"/>';
+ }).join(''):'';
+ const volumenes=bloques.map(({i,base:b,techo:t})=>{
+  const [x,y]=punto([(t[0][0]+t[2][0])/2,(t[0][1]+t[2][1])/2]);
+  return poligono([b[1],b[2],t[2],t[1]],relleno(sol<0?1:2))+poligono([b[2],b[3],t[3],t[2]],relleno(sol<0?2:1))+poligono(t,relleno(0))+'<text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="15">'+(i+1)+'</text>';
+ }).join('');
+ const leyenda=datos.map((d,i)=>{
+  const nombre=d.nombre.length>33?d.nombre.slice(0,32)+'…':d.nombre;
+  return '<text x="'+(52+i%2*550)+'" y="'+(620+Math.floor(i/2)*30)+'" font-size="18">'+(i+1)+'. '+xmlText(nombre)+' · '+fmt(d.area)+' m²</text>';
+ }).join('');
+ const h=640+Math.ceil(datos.length/2)*30;
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="'+h+'" viewBox="0 0 1200 '+h+'" font-family="sans-serif" fill="#233e35"><defs>'+luz+'</defs><rect width="100%" height="100%" fill="#f8f6ee"/><text x="52" y="42" font-size="16">ARCHITOOLS  /  ESTUDIO DE VOLUMEN</text><text x="52" y="82" font-size="32">'+xmlText(titulo.slice(0,54))+'</text>'+sombras+volumenes+'<path d="M52 565H1148" stroke="#b9c2b5"/><text x="52" y="594" font-size="17">Altura uniforme '+fmt(altura)+' m · Un volumen por servicio · Distribución esquemática</text>'+leyenda+'</svg>';
+}
+el('ampliar').onclick=()=>{
+ const ampliada=el('vista3d').classList.toggle('ampliada');
+ el('ampliar').setAttribute('aria-pressed',String(ampliada));
+ el('ampliar').textContent=ampliada?'Ajustar al ancho':'Ampliar vista';
+};
+let imagenMaqueta='';
+function actualizarMaqueta(){
+ const filas=proyectos.get(activo).filas;
+ const datos=filas.map(([nombre,a,c])=>({nombre:nombre||'Servicio',area:Number(a)*Number(c)})).filter(d=>d.area>0);
+ const altura=number(el('altura3d'));
+ const valido=!el('exportar').disabled&&datos.length>0&&datos.length<=200&&altura>0&&Number.isFinite(altura);
+ el('png').disabled=!valido;
+ el('aviso3d').textContent=valido?'':datos.length>200?'La vista admite hasta 200 servicios.':'Ingresa áreas positivas, cantidades válidas y una altura mayor que cero.';
+ imagenMaqueta=valido?dibujarMaqueta(datos,el('proyecto').value||'Proyecto sin nombre',altura,Number(el('giro').value),el('material').value,el('modoRender').value==='estudio'):'';
+ el('vista3d').innerHTML=imagenMaqueta;
+}
+for(const id of ['altura3d','giro','material','modoRender'])el(id).addEventListener('input',actualizarMaqueta);
+document.querySelector('[data-page="maqueta"]').addEventListener('click',actualizarMaqueta);
+el('png').onclick=async()=>{
+ if(!imagenMaqueta)return;
+ const nombre=el('proyecto').value||'Proyecto';
+ const url=URL.createObjectURL(new Blob([imagenMaqueta],{type:'image/svg+xml;charset=utf-8'}));
+ try{
+  const img=new Image();img.src=url;await img.decode();
+  const lienzo=document.createElement('canvas');lienzo.width=img.naturalWidth;lienzo.height=img.naturalHeight;
+  lienzo.getContext('2d').drawImage(img,0,0);
+  const blob=await new Promise(resolve=>lienzo.toBlob(resolve,'image/png'));
+  if(!blob)throw Error();
+  const enlace=document.createElement('a');enlace.href=URL.createObjectURL(blob);enlace.download=nombre+' - Volumetría.png';document.body.append(enlace);enlace.click();enlace.remove();setTimeout(()=>URL.revokeObjectURL(enlace.href),60000);
+ }catch{el('aviso3d').textContent='No se pudo generar el PNG. Vuelve a intentar la descarga.'}
+ finally{URL.revokeObjectURL(url)}
+};
+
+abrirProyecto();calcular();
+</script></html>
